@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion - Projet OSI</title>
+<style>
+  :root {
+    --bg: #e8eef7;
+    --card: #ffffff;
+    --field: #f6f8fc;
+    --ink: #14213d;
+    --muted: #5b6b86;
+    --line: #c3d0e4;
+    --accent: #2150d8;
+    --accent-hover: #173fb0;
+    --on-accent: #ffffff;
+    --ring: rgba(33, 80, 216, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1626;
+      --card: #16213a;
+      --field: #0f192e;
+      --ink: #e8eef9;
+      --muted: #9aa9c4;
+      --line: #2c3b5c;
+      --accent: #6c93ff;
+      --accent-hover: #8aa9ff;
+      --on-accent: #0b1220;
+      --ring: rgba(108, 147, 255, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .carte {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(20, 33, 61, 0.12);
+    overflow: hidden;
+  }
+
+  .entete {
+    padding: 22px 28px;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .entete h1 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+  .entete p  { margin: 4px 0 0; font-size: 0.95rem; opacity: 0.9; }
+
+  form { padding: 24px 28px 28px; }
+
+  label { display: block; margin-top: 18px; font-weight: 600; font-size: 0.95rem; }
+  label:first-of-type { margin-top: 0; }
+
+  input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 13px;
+    font: inherit;
+    color: var(--ink);
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input::placeholder { color: var(--muted); opacity: 0.7; }
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+
+  .aide { display: block; margin-top: 5px; font-size: 0.85rem; font-weight: 400; color: var(--muted); }
+
+  button {
+    display: block;
+    width: 100%;
+    margin-top: 26px;
+    padding: 13px;
+    font: inherit;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <main class="carte">
+    <header class="entete">
+      <h1>Envoi d'un message</h1>
+      <p>Le message traverse les 7 couches OSI jusqu'au destinataire.</p>
+    </header>
+
+    <form action="/connexion" method="GET">
+      <label>Nom du terminal destinataire
+        <input name="dest" value="SERVEUR" required>
+        <span class="aide">Noms connus : SERVEUR, TERMINAL5, TERMINAL7</span>
+      </label>
+
+      <label>Nom de l'utilisateur
+        <input name="user" maxlength="20" placeholder="Ex. Douae" required>
+      </label>
+
+      <label>Message
+        <input name="msg" maxlength="59" placeholder="Ex. Bonjour" required>
+        <span class="aide">59 caractères au maximum</span>
+      </label>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </main>
+</body>
+</html>
